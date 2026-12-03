@@ -1,5 +1,15 @@
 
 'use strict';
+
+// Buang parameter penjejakan daripada alamat tanpa reload halaman.
+(function cleanTrackingURL() {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('utm_source')) {
+        url.searchParams.delete('utm_source');
+        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    }
+})();
+
 // Data pembelajaran: tambah huruf dan perkataan di sini.
 const LETTERS=[['ا','Alif'],['ب','Ba'],['ت','Ta'],['ة','Ta marbutah'],['ث','Sa'],['ج','Jim'],['چ','Ca',1],['ح','Ha besar'],['خ','Kha'],['د','Dal'],['ذ','Zal'],['ر','Ra'],['ز','Zai'],['س','Sin'],['ش','Syin'],['ص','Sad'],['ض','Dad'],['ط','To'],['ظ','Zo'],['ع','Ain'],['غ','Ghain'],['ڠ','Nga',1],['ف','Fa'],['ڤ','Pa',1],['ق','Qaf'],['ک','Kaf'],['ݢ','Ga',1],['ل','Lam'],['م','Mim'],['ن','Nun'],['و','Wau'],['ۏ','Va',1],['ه','Ha'],['ء','Hamzah'],['ي','Ya'],['ى','Ye'],['ڽ','Nya',1]];
 const WORDS=[['buku','بوکو'],['guru','ݢورو'],['baju','باجو'],['susu','سوسو'],['mata','مات'],['kaki','کاکي'],['gigi','ݢيݢي'],['padi','ڤادي'],['nasi','ناسي'],['roti','روتي'],['topi','توڤي'],['meja','ميجا'],['bola','بولا'],['sekolah','سکوله'],['murid','موريد'],['kelas','کلس'],['pensel','ڤينسيل'],['rumah','رومه'],['jalan','جالن'],['bulan','بولن'],['bintang','بينتڠ'],['hujan','هوجن'],['kucing','کوچيڠ'],['burung','بوروڠ'],['ikan','ايکن'],['ayam','ايم'],['pokok','ڤوکوق'],['bunga','بوڠا'],['jawi','جاوي'],['saya','ساي'],['air','اءير'],['api','اڤي'],['batu','باتو'],['kayu','کايو'],['pintu','ڤينتو'],['tingkap','تيڠکڤ'],['kerusi','کروسي'],['katil','کاتيل'],['lampu','لمڤو'],['kipas','کيڤس'],['jam','جم'],['kasut','کاسوت'],['seluar','سلوار'],['kertas','کرتس'],['pen','ڤين'],['beg','بيݢ'],['tali','تالي'],['gula','ݢولا'],['garam','ݢارم'],['kopi','کوڤي'],['teh','تيه'],['sudu','سودو'],['pinggan','ڤيڠݢن'],['cawan','چاون'],['dapur','داڤور'],['kebun','کبون'],['taman','تامن'],['laut','لاءوت'],['sungai','سوڠاي'],['gunung','ݢونوڠ'],['bukit','بوکيت'],['pasir','ڤاسير'],['langit','لاڠيت'],['awan','اون'],['angin','اڠين'],['daun','داءون'],['akar','اکر'],['buah','بواه'],['pisang','ڤيسڠ'],['mangga','مڠݢا'],['kelapa','کلاڤ'],['durian','دورين'],['itik','ايتيق'],['lembu','لمبو'],['kambing','کمبيڠ'],['harimau','هاريماو'],['gajah','ݢاجه'],['ular','اولر'],['semut','سموت'],['lebah','لبه'],['rama-rama','رام٢'],['ibu','ايبو'],['bapa','باڤ'],['adik','اديق'],['abang','ابڠ'],['kakak','کاکق'],['kawan','کاون'],['tangan','تاڠن'],['kepala','کڤالا'],['hidung','هيدوڠ'],['mulut','مولوت'],['telinga','تليڠا'],['rambut','رمبوت'],['hati','هاتي'],['pagi','ڤاݢي'],['malam','مالم'],['siang','سياڠ'],['hari','هاري'],['tahun','تاهون'],['masa','ماس'],['ilmu','علمو'],['adab','ادب'],['iman','ايمان'],['doa','دعاء'],['masjid','مسجد'],['kitab','کتاب'],['sains','ساءينس'],['sejarah','سجاره'],['bahasa','بهاس'],['matematik','ماتماتيک']];
